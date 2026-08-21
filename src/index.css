@@ -1,0 +1,89 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-chonk-cream text-chonk-brown font-body antialiased;
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(255, 126, 182, 0.18), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(127, 209, 255, 0.18), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(255, 138, 61, 0.22), transparent 55%);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-chonk-tangerine text-white;
+  }
+}
+
+@layer components {
+  .btn-pop {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-4 border-chonk-brown
+      bg-chonk-tangerine px-6 py-3 font-display text-lg tracking-wide text-white
+      shadow-pop transition-all duration-150 active:translate-y-1 active:shadow-pop-sm;
+  }
+
+  .btn-pop:hover {
+    @apply -translate-y-0.5 brightness-105;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-4 border-chonk-brown
+      bg-white px-6 py-3 font-display text-lg tracking-wide text-chonk-brown shadow-pop
+      transition-all duration-150 active:translate-y-1 active:shadow-pop-sm;
+  }
+
+  .btn-ghost:hover {
+    @apply -translate-y-0.5 bg-chonk-cream;
+  }
+
+  .card {
+    @apply rounded-3xl border-4 border-chonk-brown bg-white/90 p-6 shadow-pop backdrop-blur;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-chonk-brown bg-white
+      px-4 py-1.5 font-body text-sm font-bold text-chonk-brown;
+  }
+
+  .section-title {
+    @apply font-display text-4xl leading-tight tracking-wide text-chonk-brown sm:text-5xl md:text-6xl;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #ffe6bf;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff8a3d;
+  border: 3px solid #ffe6bf;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 2px #5a2e00;
+  paint-order: stroke fill;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
